@@ -115,7 +115,7 @@ export const projects = [
     tech: ['React.js', 'TypeScript', 'Gemini API', 'Tailwind CSS', 'Vercel'],
     liveUrl: null, 
     githubUrl: null,
-    image: '/assets/image/chatbot-kafe.png',
+    image: undefined,
     featured: true,
   },
   {

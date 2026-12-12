@@ -17,6 +17,7 @@ function Experience({ selectedCard, onSelect }: ExperienceProps) {
   return (
     <section id="experience" aria-label="Work experience" className="mb-20 scroll-mt-20 lg:mb-28 lg:scroll-mt-24">
       <SectionHeader title="Experience" sticky />
+      <div className="mb-6"><p className="text-xs uppercase tracking-[.2em] font-semibold mb-2" style={{ color: C.accent }}>Where I have contributed</p><h2 className="font-display text-3xl lg:text-4xl font-semibold tracking-tight" style={{ color: C.textPrimary }}>Experience<span style={{ color: C.accent }}>.</span></h2></div>
 
       <div className="flex flex-col gap-4">
         {experiences.map((exp, i) => {
@@ -24,9 +25,11 @@ function Experience({ selectedCard, onSelect }: ExperienceProps) {
           const isSelected = selectedCard?.title === exp.role && selectedCard?.company === exp.company
 
           return (
-            <div
+            <article
               key={i}
-              className="group relative flex flex-col justify-between rounded-3xl p-5 transition-all duration-300 cursor-pointer overflow-hidden"
+              role="button" tabIndex={0}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(cardItem) } }}
+              className="surface-card group relative flex flex-col justify-between p-5 cursor-pointer overflow-hidden"
               style={{
                 backgroundColor: C.surface,
                 border: `1px solid ${isSelected ? C.accent : C.border}`,
@@ -48,7 +51,7 @@ function Experience({ selectedCard, onSelect }: ExperienceProps) {
                 </div>
 
                 {exp.description.length > 0 && (
-                  <p className="text-base lg:text-lg leading-relaxed mb-4 line-clamp-2" style={{ color: C.textSecondary }}>
+                  <p className="text-sm lg:text-[15px] leading-relaxed mb-4 line-clamp-2" style={{ color: C.textSecondary }}>
                     {exp.description[0]}
                   </p>
                 )}
@@ -66,7 +69,7 @@ function Experience({ selectedCard, onSelect }: ExperienceProps) {
                   <ChevronRightIcon className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                 </span>
               </div>
-            </div>
+            </article>
           )
         })}
       </div>

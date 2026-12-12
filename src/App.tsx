@@ -86,7 +86,7 @@ export default function App() {
   const isOpen = selectedCard !== null
 
   return (
-    <div className="relative min-h-screen bg-transparent" style={{ color: C.textSecondary }}>
+    <div className="portfolio-shell relative min-h-screen bg-transparent" style={{ color: C.textSecondary }}>
       {/* 1. Background layer */}
       <InteractiveBackground />
 
@@ -95,14 +95,14 @@ export default function App() {
         {/* <FlashlightCursor /> */}
         <MobileHeader activeSection={activeSection} detailOpen={isOpen} />
 
-        <div className="mx-auto max-w-screen-xl px-6 md:px-12 lg:px-24">
+        <div className="mx-auto max-w-[1320px] px-6 md:px-10 xl:px-14">
           <div className="lg:flex lg:gap-8">
             
             {/* LEFT — Sidebar: Menyusut halus saat panel detail terbuka */}
             <div
               className="hidden lg:flex lg:sticky lg:top-0 lg:h-screen lg:flex-col lg:shrink-0 overflow-hidden transition-all duration-500 ease-in-out"
               style={{
-                width: isOpen ? '0%' : '40%',
+                width: isOpen ? '0%' : '36%',
                 opacity: isOpen ? 0 : 1,
                 pointerEvents: isOpen ? 'none' : 'auto',
               }}
@@ -125,7 +125,7 @@ export default function App() {
                   isOpen && 'hidden lg:block',
                 ].filter(Boolean).join(' ')}
                 style={{
-                  flex: isOpen ? '0 0 50%' : '1 1 100%',
+                  flex: isOpen ? '0 0 48%' : '1 1 100%',
                   overflowY: isOpen ? 'auto' : 'visible',
                   scrollbarWidth: 'none' as const,
                 }}
@@ -151,7 +151,7 @@ export default function App() {
               <div
                 className={[
                   'transition-all duration-500 ease-in-out overflow-hidden h-full',
-                  isOpen && 'w-full flex-[0_0_100%] lg:w-auto lg:flex-[0_0_50%]',
+                  isOpen && 'w-full flex-[0_0_100%] lg:w-auto lg:flex-[0_0_52%]',
                 ].filter(Boolean).join(' ')}
                 style={{
                   flex: isOpen ? undefined : '0 0 0%',

@@ -13,14 +13,14 @@ export default function Sidebar({ activeSection }: SidebarProps) {
   const [hoveredNav, setHoveredNav] = useState<string | null>(null)
 
   return (
-    <aside className="flex flex-col justify-between h-full max-h-screen py-16 lg:py-20">
+    <aside className="flex flex-col justify-between h-full max-h-screen py-12 lg:py-16">
       <div>
         {/* Profile Avatar / Sticker Card */}
-        <div className="relative w-28 h-28 mb-6 group cursor-pointer">
+        <div className="relative w-24 h-24 mb-7 group">
           <img
             src="/assets/image/foto2.jpg"
             alt="Jonathan Wijaya"
-            className="w-full h-full object-cover rounded-3xl transition-transform duration-300 group-hover:rotate-3 group-hover:scale-105"
+            className="w-full h-full object-cover rounded-[1.4rem] transition-transform duration-300 group-hover:scale-[1.03]"
             style={{ border: `2px solid ${C.borderHover}` }}
           />
           <span
@@ -32,7 +32,7 @@ export default function Sidebar({ activeSection }: SidebarProps) {
             }}
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            Ready to code
+            Open to opportunities
           </span>
         </div>
 
@@ -40,7 +40,7 @@ export default function Sidebar({ activeSection }: SidebarProps) {
         <div className="mb-10">
           <a href="#about">
             <h1
-              className="text-4xl font-bold tracking-tight mb-2 transition-colors duration-200"
+              className="font-display text-4xl xl:text-[2.7rem] font-semibold tracking-tight mb-2 transition-colors duration-200"
               style={{ color: C.textPrimary }}
               onMouseEnter={(e) => (e.currentTarget.style.color = C.accent)}
               onMouseLeave={(e) => (e.currentTarget.style.color = C.textPrimary)}
@@ -49,16 +49,16 @@ export default function Sidebar({ activeSection }: SidebarProps) {
             </h1>
           </a>
           <h2 className="text-base font-semibold mb-3" style={{ color: C.accent }}>
-            Full-stack Developer
+            Full-Stack Developer
           </h2>
           <p className="text-xs leading-relaxed max-w-xs" style={{ color: C.textMuted }}>
-            Crafting smooth web platforms, civic tech, &amp; AI solutions with a solid UI/UX foundation and user-focused application development.
+            Building thoughtful web and Android applications, from civic-tech platforms to AI-powered experiences.
           </p>
         </div>
 
         {/* Modular Navigation */}
         <nav aria-label="Page sections">
-          <ul className="space-y-4">
+          <ul className="space-y-5">
             {navLinks.map(({ label, href }) => {
               const id = href.replace('#', '')
               const isActive = activeSection === id
@@ -70,7 +70,7 @@ export default function Sidebar({ activeSection }: SidebarProps) {
                 <li key={label}>
                   <a
                     href={href}
-                    className="group flex items-center gap-4 uppercase text-xs font-bold tracking-widest transition-colors duration-200"
+                    className="group flex items-center gap-4 uppercase text-[11px] font-semibold tracking-[.2em] transition-colors duration-200"
                     style={{ color: isActive || isHovered ? C.textPrimary : C.textSecondary }}
                     onMouseEnter={() => setHoveredNav(id)}
                     onMouseLeave={() => setHoveredNav(null)}

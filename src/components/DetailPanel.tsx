@@ -14,10 +14,10 @@ function DetailPanel({ card, onClose }: DetailPanelProps) {
 
   return (
     <aside
-      className="h-full w-full overflow-y-auto px-5 sm:px-6 pb-16 pt-20 lg:py-24 lg:pl-8 lg:pr-6 lg:border-l flex flex-col justify-between"
+      className="h-full w-full overflow-y-auto px-5 sm:px-6 pb-16 pt-20 lg:py-16 lg:pl-8 lg:pr-6 lg:border-l flex flex-col justify-between"
       style={{
         borderColor: C.border,
-        backgroundColor: 'transparent',
+        backgroundColor: C.bg,
         scrollbarWidth: 'none' as const,
       }}
     >
@@ -46,7 +46,7 @@ function DetailPanel({ card, onClose }: DetailPanelProps) {
           </p>
         )}
 
-        <h1 className="text-2xl lg:text-3xl font-bold leading-snug mb-1" style={{ color: C.textPrimary }}>
+        <h1 className="font-display text-2xl lg:text-3xl font-semibold leading-snug mb-1" style={{ color: C.textPrimary }}>
           {card.title}
         </h1>
         {card.company && (
@@ -57,7 +57,7 @@ function DetailPanel({ card, onClose }: DetailPanelProps) {
 
         <ul className="space-y-4 mb-8">
           {card.description.map((bullet, i) => (
-            <li key={i} className="flex gap-3 text-base lg:text-lg leading-relaxed" style={{ color: C.textSecondary }}>
+            <li key={i} className="flex gap-3 text-sm lg:text-[15px] leading-[1.85]" style={{ color: C.textSecondary }}>
               <span className="mt-2.5 shrink-0 w-1.5 h-1.5 rounded-full" style={{ backgroundColor: C.accent }} />
               {bullet}
             </li>

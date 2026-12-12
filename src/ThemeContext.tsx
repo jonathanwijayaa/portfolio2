@@ -2,33 +2,32 @@ import { createContext, useContext, useState, useEffect, useCallback, useMemo, t
 import type { Theme, ThemeTokens } from './types'
 
 const dark: ThemeTokens = {
-  bg:            '#020617',
-  surface:       '#0f172a',
-  surfaceHigh:   '#1e293b',
-  border:        'rgba(30, 41, 59, 0.6)',
-  borderHover:   'rgba(51, 65, 85, 0.8)',
-  textPrimary:   '#bfdbfe',
-  textSecondary: '#dbeafe',
-  textMuted:     '#64748b',
-  accent:        '#93c5fd',
-  accentDim:     'rgba(147, 197, 253, 0.15)',
-  accentGlow:    'rgba(147, 197, 253, 0.08)',
+  bg:            '#252923',
+  surface:       '#30372F',
+  surfaceHigh:   '#3B4438',
+  border:        'rgba(231, 224, 212, 0.14)',
+  borderHover:   'rgba(167, 175, 152, 0.42)',
+  textPrimary:   '#F4F0E8',
+  textSecondary: '#E7E0D4',
+  textMuted:     '#A7AF98',
+  accent:        '#B7C19F',
+  accentDim:     'rgba(167, 175, 152, 0.16)',
+  accentGlow:    'rgba(167, 175, 152, 0.10)',
 }
 
 const light: ThemeTokens = {
-  bg:            '#ffffff',
-  surface:       '#f8fafc',
-  surfaceHigh:   '#f1f5f9',
-  border:        '#e2e8f0',
-  borderHover:   '#cbd5e1',
-  textPrimary:   '#172554',
-  textSecondary: '#0f172a',
-  textMuted:     '#64748b',
-  accent:        '#1e3a8a',
-  accentDim:     'rgba(30, 58, 138, 0.10)',
-  accentGlow:    'rgba(30, 58, 138, 0.05)',
+  bg:            '#F4F0E8',
+  surface:       '#FFFCF6',
+  surfaceHigh:   '#E7E0D4',
+  border:        '#DED6C8',
+  borderHover:   '#A7AF98',
+  textPrimary:   '#252923',
+  textSecondary: '#41483E',
+  textMuted:     '#747B6C',
+  accent:        '#68765B',
+  accentDim:     'rgba(104, 118, 91, 0.12)',
+  accentGlow:    'rgba(104, 118, 91, 0.08)',
 }
-
 interface ThemeCtx {
   mode: Theme
   C: ThemeTokens
@@ -43,7 +42,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     if (savedTheme === 'light' || savedTheme === 'dark') {
       return savedTheme
     }
-    return 'dark'
+    return 'light'
   })
 
   const C = mode === 'dark' ? dark : light
@@ -51,9 +50,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const toggle = useCallback(() => {
     document.documentElement.classList.add('disable-transitions')
     setMode((prev) => (prev === 'dark' ? 'light' : 'dark'))
-    setTimeout(() => {
-      document.documentElement.classList.remove('disable-transitions')
-    }, 50)
+    requestAnimationFrame(() => document.documentElement.classList.remove('disable-transitions'))
   }, [])
 
   useEffect(() => {

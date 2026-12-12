@@ -1,34 +1,36 @@
-import { memo } from 'react'
+import { memo, useState } from 'react'
 import { skillCategories } from '../data'
+import { useTheme } from '../ThemeContext'
 import SectionHeader from './ui/SectionHeader'
-import TechBadge from './ui/TechBadge'
 
 function Skills() {
-  return (
-    <section id="skills" aria-label="Skills" className="mb-20 scroll-mt-28 lg:mb-28 lg:scroll-mt-24 max-w-full overflow-hidden">
-      <SectionHeader title="Skills" />
+  const { C } = useTheme()
+  const [activeCategory, setActiveCategory] = useState(skillCategories[0]?.category ?? '')
+  const active = skillCategories.find((group) => group.category === activeCategory) ?? skillCategories[0]
 
-      <div className="flex flex-col gap-6 max-w-full">
-        {skillCategories.map((group) => {
-          const doubledSkills = [...group.skills, ...group.skills]
-          return (
-            <div key={group.category} className="flex flex-col gap-3 max-w-full overflow-hidden">
-              <h3 className="text-xs lg:text-sm font-mono font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                {group.category}
-              </h3>
-              <div className="relative w-full max-w-full overflow-hidden mask-edges py-1">
-                <div className="animate-marquee-track gap-3">
-                  {doubledSkills.map((skill, index) => (
-                    <TechBadge key={`${skill.name}-${index}`} name={skill.name} icon={skill.icon} />
-                  ))}
-                </div>
-              </div>
-            </div>
-          )
-        })}
+  return (
+    <section id="skills" aria-label="Skills" className="mb-20 scroll-mt-28 lg:mb-28 max-w-full">
+      <SectionHeader title="Skills" sticky />
+      <div className="mb-6"><p className="text-xs uppercase tracking-[.2em] font-semibold mb-2" style={{ color: C.accent }}>Tools of the trade</p><h2 className="font-display text-3xl lg:text-4xl font-semibold tracking-tight mb-5" style={{ color: C.textPrimary }}>Skills &amp; Technologies<span style={{ color: C.accent }}>.</span></h2></div>
+      <div className="mb-6 flex flex-wrap gap-2" role="tablist" aria-label="Skill categories">
+        {skillCategories.map((group) => (
+          <button key={group.category} role="tab" aria-selected={activeCategory === group.category}
+            onClick={() => setActiveCategory(group.category)}
+            className="rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200"
+            style={{ background: activeCategory === group.category ? C.accent : C.surface, color: activeCategory === group.category ? C.bg : C.textMuted, border: `1px solid ${activeCategory === group.category ? C.accent : C.border}` }}>
+            {group.category}
+          </button>
+        ))}
       </div>
+      {active && <div className="grid grid-cols-2 sm:grid-cols-3 gap-3" role="tabpanel">
+        {active.skills.map((skill) => (
+          <div key={skill.name} className="surface-card flex items-center gap-3 px-4 py-4 min-h-[68px]">
+            {skill.icon ? <img src={skill.icon} alt="" className="h-6 w-6 object-contain" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none' }} /> : <span className="h-2 w-2 rounded-full shrink-0" style={{ background: C.accent }} />}
+            <span className="text-sm font-medium" style={{ color: C.textPrimary }}>{skill.name}</span>
+          </div>
+        ))}
+      </div>}
     </section>
   )
 }
-
 export default memo(Skills)

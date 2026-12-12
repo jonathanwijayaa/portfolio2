@@ -34,10 +34,10 @@ function About() {
           </span>
         </div>
 
-        <h1 className="text-3xl font-bold tracking-tight mb-1" style={{ color: C.textPrimary }}>
+        <h1 className="font-display text-3xl font-semibold tracking-tight mb-1" style={{ color: C.textPrimary }}>
           Jonathan Wijaya
         </h1>
-        <h2 className="text-sm font-mono font-semibold uppercase tracking-wider mb-4" style={{ color: C.accent }}>
+        <h2 className="text-sm font-semibold uppercase tracking-[.16em] mb-4" style={{ color: C.accent }}>
           Full-stack Web &amp; Android Developer
         </h2>
 
@@ -46,7 +46,7 @@ function About() {
 
       <SectionHeader title="About" sticky />
 
-      <div className="flex flex-col gap-5 text-base lg:text-lg leading-relaxed" style={{ color: C.textSecondary }}>
+      <div className="flex flex-col gap-5 text-[15px] lg:text-base leading-[1.9] max-w-3xl" style={{ color: C.textSecondary }}>
         <p>
           I'm an{' '}
           <span style={{ color: C.textPrimary, fontWeight: 600 }}>
